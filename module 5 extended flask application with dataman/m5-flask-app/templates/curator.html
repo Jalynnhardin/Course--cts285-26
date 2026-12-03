@@ -1,0 +1,30 @@
+{# Curator page: retrieves missed problems and the individual attempt history. #}
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h2>Curator retrieval: {{ session.learner_name }}</h2>
+  <p>Practice set: {{ practice_set.title }}</p>
+  <p>Total attempts recorded: {{ session.attempts|length }}</p>
+  <h3>Session results</h3>
+  <p>Correct answers: <strong>{{ results.correct_answers }}</strong></p>
+  <p>Problems attempted: <strong>{{ results.problems_attempted }}</strong></p>
+  <h3>Specific problems missed</h3>
+  {% if missed_problems %}
+    <ul>
+      {% for problem in missed_problems %}
+        <li>{{ problem.prompt }} — correct answer: {{ problem.answer }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No problems were missed in this session.</p>
+  {% endif %}
+  <h3>Attempt history</h3>
+  <ul>
+    {% for attempt in session.attempts %}
+      <li>{{ attempt.problem_prompt }} — try {{ attempt.try_number }}:
+        {{ "correct" if attempt.correct else "incorrect" }} (answer: {{ attempt.learner_answer }})</li>
+    {% endfor %}
+  </ul>
+  <a href="{{ url_for('index') }}">Return home</a>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{# Home page: curator creates a practice set and starts learner practice. #}
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h2>Create a Memory Bank practice set</h2>
+  <p>Enter up to 10 problems. Put one problem on each line in this format: <code>question|answer</code>.</p>
+  <form method="post" action="{{ url_for('create_set') }}">
+    <label for="title">Practice set name</label><br>
+    <input id="title" name="title" type="text" required><br>
+    <label for="problems">Problems and answers</label><br>
+    <textarea id="problems" name="problems" rows="7" required placeholder="6 × 7|42&#10;9 × 4|36"></textarea><br>
+    <button type="submit">Create practice set</button>
+  </form>
+</section>
+<section>
+  <h2>Available practice sets</h2>
+  {% if practice_sets %}
+    {% for item in practice_sets %}
+      <div class="panel">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.problems|length }} problems</p>
+        <form method="post" action="{{ url_for('begin_practice', set_id=item.id) }}">
+          <label for="learner-{{ item.id }}">Learner name</label><br>
+          <input id="learner-{{ item.id }}" name="learner_name" type="text" required>
+          <button type="submit">Start practice</button>
+        </form>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No practice sets have been created yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

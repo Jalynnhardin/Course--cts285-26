@@ -1,0 +1,29 @@
+<!-- Shared page layout and simple styling used by the other templates. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DataMan Practice</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 850px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }
+    header, section, .panel { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+    input, textarea, button { font: inherit; padding: .5rem; margin: .25rem 0; }
+    input[type=text] { width: min(100%, 28rem); }
+    textarea { width: min(100%, 36rem); }
+    button { cursor: pointer; }
+    .message { padding: .7rem; border-radius: 5px; background: #eef5ff; }
+    .error { background: #fff0f0; } .success { background: #eef9ee; }
+    .muted { color: #555; }
+  </style>
+</head>
+<body>
+<header><h1>DataMan Practice</h1><p class="muted">Module 5 Flask product-slice prototype</p><a href="{{ url_for('index') }}">Home</a></header>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <p class="message {{ category }}">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+{% block content %}{% endblock %}
+</body>
+</html>
