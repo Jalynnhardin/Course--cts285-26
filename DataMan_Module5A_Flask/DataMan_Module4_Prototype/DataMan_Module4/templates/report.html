@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Curator Report{% endblock %}
+{% block content %}
+<h2>Curator report for {{ report.learner }}</h2>
+<p>Session: {{ session_id }} | Practice set: {{ report.practice_set_id }}</p>
+{% for heading, key in [('First-try successes', 'first_try_successes'), ('Second-try successes', 'second_try_successes'), ('Missed problems', 'missed_problems')] %}
+<section class="panel">
+    <h3>{{ heading }} ({{ report[key]|length }})</h3>
+    {% if report[key] %}<ul>{% for item in report[key] %}<li>{{ item.problem_id }}: {{ item.question }}</li>{% endfor %}</ul>
+    {% else %}<p>None</p>{% endif %}
+</section>
+{% endfor %}
+{% endblock %}

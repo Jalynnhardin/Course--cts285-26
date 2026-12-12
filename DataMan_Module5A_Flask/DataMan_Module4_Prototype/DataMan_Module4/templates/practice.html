@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Learner Practice{% endblock %}
+{% block content %}
+<h2>Practice session {{ session.id }}</h2>
+<p>Learner: {{ session.learner }} | Practice set: {{ session.practice_set_id }}</p>
+{% if problem %}
+<section class="panel">
+    <h3>{{ problem.id }}: {{ problem.question }}</h3>
+    <p>You have up to two attempts for each problem.</p>
+    <form method="post">
+        <label for="answer">Your whole-number answer</label>
+        <input id="answer" name="answer" type="number" step="1" required autofocus>
+        <button type="submit">Check answer</button>
+    </form>
+</section>
+{% else %}
+<p>This practice session is complete.</p>
+<p><a href="{{ report_url }}">View this session's curator report</a></p>
+{% endif %}
+{% endblock %}

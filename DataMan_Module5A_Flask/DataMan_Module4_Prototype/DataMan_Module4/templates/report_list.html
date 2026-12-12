@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Curator Reports{% endblock %}
+{% block content %}
+<h2>Retrieve a curator report</h2>
+{% if sessions %}
+<form method="post">
+    <label for="session_id">Practice session</label>
+    <select id="session_id" name="session_id" required>
+    {% for item in sessions %}
+        <option value="{{ item.id }}">{{ item.id }} - {{ item.learner }} ({{ item.status }})</option>
+    {% endfor %}
+    </select>
+    <button type="submit">View report</button>
+</form>
+{% else %}<p>No practice sessions are available yet.</p>{% endif %}
+{% endblock %}

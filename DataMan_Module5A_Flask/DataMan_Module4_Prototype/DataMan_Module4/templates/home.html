@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}DataMan Home{% endblock %}
+{% block content %}
+<h2>Welcome</h2>
+<p>Choose a DataMan activity below.</p>
+<ul>
+    <li><a href="{{ url_for('practice_sets') }}">Create and view practice sets</a></li>
+    <li><a href="{{ url_for('bank') }}">Add problems to the Memory Bank</a></li>
+    <li><a href="{{ url_for('practice_start') }}">Start learner practice</a></li>
+    <li><a href="{{ url_for('report') }}">Retrieve curator reports</a></li>
+</ul>
+{% endblock %}

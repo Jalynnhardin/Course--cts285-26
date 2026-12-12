@@ -1,0 +1,44 @@
+{
+    "practice_sets": [
+        {
+            "id": "S1",
+            "name": "Sample Practice Set",
+            "problem_ids": [
+                "P1",
+                "P2",
+                "P3",
+                "P4",
+                "P5"
+            ]
+        }
+    ],
+    "problems": [
+        {
+            "id": "P1",
+            "question": "7 x 8",
+            "answer": 56
+        },
+        {
+            "id": "P2",
+            "question": "9 x 4",
+            "answer": 36
+        },
+        {
+            "id": "P3",
+            "question": "12 / 3",
+            "answer": 4
+        },
+        {
+            "id": "P4",
+            "question": "15 - 7",
+            "answer": 8
+        },
+        {
+            "id": "P5",
+            "question": "6 x 6",
+            "answer": 36
+        }
+    ],
+    "sessions": [],
+    "attempts": []
+}

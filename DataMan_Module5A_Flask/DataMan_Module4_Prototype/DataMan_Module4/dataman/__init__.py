@@ -1,0 +1,1 @@
+"""DataMan prototype package."""

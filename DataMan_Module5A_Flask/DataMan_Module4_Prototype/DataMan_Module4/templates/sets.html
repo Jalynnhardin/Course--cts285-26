@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Practice Sets{% endblock %}
+{% block content %}
+<h2>Create a practice set</h2>
+<form method="post">
+    <label for="name">Practice set name</label>
+    <input id="name" name="name" required>
+    <button type="submit">Create set</button>
+</form>
+<h2>Existing practice sets</h2>
+{% if practice_sets %}
+<ul>
+{% for item in practice_sets %}
+    <li><strong>{{ item.id }}: {{ item.name }}</strong> ({{ item.problem_ids|length }}/10 problems)</li>
+{% endfor %}
+</ul>
+{% else %}<p>No practice sets have been created.</p>{% endif %}
+{% endblock %}

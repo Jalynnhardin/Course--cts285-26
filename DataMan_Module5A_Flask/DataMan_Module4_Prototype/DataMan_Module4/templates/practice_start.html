@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Start Practice{% endblock %}
+{% block content %}
+<h2>Start a learner practice session</h2>
+{% if practice_sets %}
+<form method="post">
+    <label for="learner">Learner name</label>
+    <input id="learner" name="learner" required>
+    <label for="set_id">Practice set</label>
+    <select id="set_id" name="set_id" required>
+    {% for item in practice_sets %}<option value="{{ item.id }}">{{ item.id }} - {{ item.name }}</option>{% endfor %}
+    </select>
+    <button type="submit">Start practice</button>
+</form>
+{% else %}<p>No practice sets are available. <a href="{{ url_for('practice_sets') }}">Create one first</a>.</p>{% endif %}
+{% endblock %}

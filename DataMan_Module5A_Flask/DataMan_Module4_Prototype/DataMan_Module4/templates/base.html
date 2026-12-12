@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}DataMan{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 850px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }
+        nav a, a { color: #1557a0; }
+        nav { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+        label { display: block; margin-top: .8rem; font-weight: bold; }
+        input, select { padding: .5rem; margin-top: .25rem; max-width: 100%; }
+        button { margin-top: 1rem; padding: .55rem 1rem; cursor: pointer; }
+        .message { background: #eef5ff; border-left: 4px solid #1557a0; padding: .6rem 1rem; margin: .5rem 0; }
+        .panel { border: 1px solid #ccc; border-radius: 6px; padding: 1rem; margin: 1rem 0; }
+    </style>
+</head>
+<body>
+    <header><h1>DataMan Memory Bank</h1></header>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('practice_sets') }}">Practice Sets</a>
+        <a href="{{ url_for('bank') }}">Memory Bank</a>
+        <a href="{{ url_for('practice_start') }}">Learner Practice</a>
+        <a href="{{ url_for('report') }}">Curator Reports</a>
+    </nav>
+    {% for message in get_flashed_messages() %}
+        <p class="message"><strong>{{ message }}</strong></p>
+    {% endfor %}
+    <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

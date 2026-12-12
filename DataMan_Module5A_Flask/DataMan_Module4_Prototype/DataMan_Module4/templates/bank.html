@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Memory Bank{% endblock %}
+{% block content %}
+<h2>Add a problem</h2>
+{% if practice_sets %}
+<form method="post">
+    <label for="set_id">Practice set</label>
+    <select id="set_id" name="set_id" required>
+    {% for item in practice_sets %}
+        <option value="{{ item.set.id }}">{{ item.set.id }} - {{ item.set.name }} ({{ item.set.problem_ids|length }}/10)</option>
+    {% endfor %}
+    </select>
+    <label for="problem_id">Problem ID (example P6)</label>
+    <input id="problem_id" name="problem_id" required>
+    <label for="question">Problem/question</label>
+    <input id="question" name="question" required>
+    <label for="answer">Correct whole-number answer</label>
+    <input id="answer" name="answer" type="number" step="1" required>
+    <button type="submit">Add problem</button>
+</form>
+{% else %}
+<p>Create a practice set before adding problems. <a href="{{ url_for('practice_sets') }}">Create a set</a>.</p>
+{% endif %}
+<h2>Problems in each set</h2>
+{% for item in practice_sets %}
+<section class="panel">
+    <h3>{{ item.set.id }}: {{ item.set.name }}</h3>
+    {% if item.problems %}<ul>{% for problem in item.problems %}<li>{{ problem.id }}: {{ problem.question }}</li>{% endfor %}</ul>
+    {% else %}<p>No problems in this set.</p>{% endif %}
+</section>
+{% endfor %}
+{% endblock %}
